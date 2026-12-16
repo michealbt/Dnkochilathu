@@ -1,0 +1,619 @@
+/* =====================================================================
+   A Sacred Calling – Priestly Ordination & First Holy Qurbana invitation
+   Palette (the only colours used on this site)
+     Deep Burgundy  #541D2B     Rich Burgundy  #6B2638
+     Warm Ivory     #F5EBDD     Pure White     #FFFFFF
+     Antique Gold   #C5A46D     (borders, separators, small decorative details)
+   ===================================================================== */
+
+/* ---------- Fonts (self-hosted, so nothing is fetched from third-party servers) ---------- */
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Sans Malayalam"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/noto-sans-malayalam-malayalam-400-normal.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "Noto Sans Malayalam"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/noto-sans-malayalam-malayalam-500-normal.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "Noto Sans Malayalam"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/noto-sans-malayalam-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Sans Malayalam"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/noto-sans-malayalam-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Serif Malayalam"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/noto-serif-malayalam-malayalam-500-normal.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --burgundy-deep: #541D2B;
+  --burgundy: #6B2638;
+  --ivory: #F5EBDD;
+  --white: #FFFFFF;
+  --gold: #C5A46D;
+
+  --white-soft: rgba(255, 255, 255, 0.84);     /* supporting text */
+  --ivory-soft: rgba(245, 235, 221, 0.14);
+  --gold-line: rgba(197, 164, 109, 0.6);       /* hairline borders */
+  --gold-faint: rgba(197, 164, 109, 0.3);
+
+  --font-display: "Cormorant Garamond", "Noto Serif Malayalam", Georgia, "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", "Noto Sans Malayalam", Georgia, "Times New Roman", serif;
+
+  --topbar-h: 58px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --radius: 18px;
+}
+
+/* Malayalam mode: Noto Serif / Noto Sans Malayalam lead, Latin digits & punctuation follow */
+html[lang="ml"] {
+  --font-display: "Noto Serif Malayalam", "Cormorant Garamond", serif;
+  --font-body: "Noto Sans Malayalam", "Cormorant Garamond", sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--topbar-h);
+  background: var(--burgundy-deep);
+}
+html.welcome-active { overflow: hidden; overscroll-behavior: none; }
+
+body {
+  margin: 0;
+  background: var(--burgundy-deep);
+  color: var(--white-soft);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html[lang="ml"] body { font-weight: 400; font-size: 1.05rem; line-height: 1.95; }
+
+h1, h2, p, blockquote, figure, dl, dd { margin: 0; }
+img, svg { max-width: 100%; }
+img { display: block; height: auto; }
+[hidden] { display: none !important; }
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Malayalam is a joined script: tracking and forced capitals would break it. Never apply them. */
+html[lang="ml"] *, html[lang="ml"] *::before, html[lang="ml"] *::after {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: normal !important;
+}
+
+.skip-link {
+  position: fixed; left: 12px; top: -80px; z-index: 300;
+  background: var(--ivory); color: var(--burgundy-deep);
+  padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Layout ---------- */
+.wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
+.wrap--narrow { width: min(720px, 100% - 40px); }
+.center { text-align: center; }
+
+.section { padding: clamp(60px, 11vw, 112px) 0; border-top: 1px solid var(--gold-faint); }
+.section--deep { background: var(--burgundy-deep); }
+.section--rich { background: var(--burgundy); }
+
+main { padding-top: var(--topbar-h); }
+main > .section:first-child { border-top: 0; }
+
+/* ---------- Typography ---------- */
+.eyebrow {
+  font-size: 0.86rem; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--white-soft);
+  margin-bottom: 1rem;
+}
+html[lang="ml"] .eyebrow { font-size: 0.95rem; font-weight: 500; }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ivory);
+  font-size: clamp(2rem, 6.4vw, 3.2rem);
+  line-height: 1.12;
+}
+.display--xl { font-size: clamp(2.5rem, 9vw, 4.6rem); line-height: 1.05; }
+html[lang="ml"] .display { font-size: clamp(1.65rem, 5.2vw, 2.6rem); line-height: 1.45; }
+html[lang="ml"] .display--xl { font-size: clamp(2rem, 7.2vw, 3.6rem); line-height: 1.35; }
+
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  width: min(260px, 72%); margin: 1.6rem auto;
+}
+.ornament span { flex: 1; height: 1px; background: var(--gold-line); }
+.ornament i { width: 8px; height: 8px; border: 1px solid var(--gold); transform: rotate(45deg); flex: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 52px; padding: 0.7em 2em;
+  border: 1px solid var(--gold); border-radius: 999px;
+  font-family: var(--font-body); font-size: 0.98rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; text-align: center;
+  cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+html[lang="ml"] .btn { font-size: 1rem; font-weight: 500; }
+.btn--primary { background: var(--ivory); color: var(--burgundy-deep); }
+.btn--primary:hover { background: var(--white); }
+.btn--ghost { background: transparent; color: var(--ivory); }
+.btn--ghost:hover { background: var(--ivory-soft); }
+
+.link-btn {
+  background: none; border: 0; padding: 0.8em 1em; min-height: 44px; cursor: pointer;
+  color: var(--white-soft); font: inherit; font-size: 1rem;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold-line);
+}
+.link-btn:hover { color: var(--white); }
+
+/* ---------- Language switch  ENGLISH | മലയാളം ---------- */
+.lang-switch {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--gold-line); border-radius: 999px;
+  background: var(--burgundy-deep);
+}
+.lang-switch__btn {
+  appearance: none; -webkit-appearance: none;
+  border: 0; border-radius: 999px; background: transparent; color: var(--ivory);
+  min-height: 38px; padding: 0 16px; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.86rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lang-switch__btn[lang="ml"] {
+  font-family: "Noto Sans Malayalam", sans-serif; font-size: 0.95rem; font-weight: 500;
+  letter-spacing: 0; text-transform: none;
+}
+.lang-switch__btn[aria-pressed="true"] { background: var(--ivory); color: var(--burgundy-deep); cursor: default; }
+.lang-switch__btn[aria-pressed="false"]:hover { background: var(--ivory-soft); }
+
+/* =====================================================================
+   1. WELCOME SCREEN
+   ===================================================================== */
+.welcome { position: fixed; inset: 0; z-index: 200; display: none; color: var(--ivory); }
+.js .welcome { display: block; }
+
+.welcome__door {
+  position: absolute; top: 0; bottom: 0; width: 50.2%;
+  background: var(--burgundy-deep);
+  transition: transform 1.15s var(--ease) 0.5s;
+}
+.welcome__door--left { left: 0; border-right: 1px solid transparent; }
+.welcome__door--right { right: 0; border-left: 1px solid transparent; }
+.welcome.is-opening .welcome__door--left { transform: translateX(-101%); border-right-color: var(--gold-line); }
+.welcome.is-opening .welcome__door--right { transform: translateX(101%); border-left-color: var(--gold-line); }
+
+.welcome__content {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: max(14px, env(safe-area-inset-top)) 20px 0;
+  overflow-y: auto; overflow-x: hidden;
+  transition: opacity 0.5s ease;
+}
+.welcome.is-opening .welcome__content { opacity: 0; pointer-events: none; }
+
+.welcome__top { flex: none; }
+.welcome__text { flex: none; text-align: center; width: min(560px, 100%); margin-top: clamp(10px, 2.6vh, 30px); }
+.welcome__text .eyebrow { margin-bottom: 0.7rem; }
+.welcome__title {
+  font-family: var(--font-display); font-weight: 500; color: var(--ivory);
+  font-size: clamp(2.3rem, 10.5vw, 4.4rem); line-height: 1.05;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+html[lang="ml"] .welcome__title { font-size: clamp(2.1rem, 9.5vw, 3.8rem); line-height: 1.3; }
+.welcome__occasion {
+  margin-top: 0.8rem; font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-soft);
+}
+html[lang="ml"] .welcome__occasion { font-size: 1.05rem; font-weight: 500; }
+.welcome .ornament { margin: 1rem auto; }
+.welcome__name {
+  font-family: var(--font-display); font-weight: 500; color: var(--ivory);
+  font-size: clamp(1.6rem, 6.4vw, 2.2rem); line-height: 1.2;
+}
+html[lang="ml"] .welcome__name { font-size: clamp(1.35rem, 5.6vw, 1.9rem); line-height: 1.5; }
+.welcome__date {
+  margin-top: 0.3rem; font-size: 1rem; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--white);
+}
+html[lang="ml"] .welcome__date { font-size: 1.05rem; font-weight: 500; }
+.welcome__actions { margin-top: clamp(14px, 2.6vh, 26px); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+.welcome__figure {
+  position: relative; flex: 1 1 auto; min-height: 230px; width: 100%;
+  margin-top: 14px;
+}
+/* The arch is positioned inside the figure area so its height is always the space that is left on screen. */
+.welcome__arch {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  height: 100%; max-height: 560px; aspect-ratio: 4 / 5; max-width: 92%;
+  border: 1px solid var(--gold-line); border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--burgundy);
+  overflow: hidden;
+}
+/* Phones: the figure fills the arch's width, head first; the long robe below the belt runs off the bottom edge. */
+.welcome__arch img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+@media (max-height: 720px) {
+  .welcome__text .eyebrow { font-size: 0.78rem; margin-bottom: 0.4rem; }
+  .welcome__title { font-size: clamp(2rem, 9vw, 3rem); }
+  .welcome .ornament { margin: 0.6rem auto; }
+  .welcome__figure { min-height: 180px; }
+}
+
+/* Phones held sideways: compact type so the Open button is on screen without scrolling. */
+@media (max-height: 520px) {
+  .welcome__content { padding-top: max(8px, env(safe-area-inset-top)); }
+  .welcome__top .lang-switch__btn { min-height: 32px; }
+  .welcome__text { margin-top: 6px; }
+  .welcome__text .eyebrow { font-size: 0.7rem; margin-bottom: 0.2rem; }
+  html[lang="ml"] .welcome__text .eyebrow { font-size: 0.85rem; }
+  .welcome__title { font-size: clamp(1.7rem, 5vw, 2.3rem); }
+  html[lang="ml"] .welcome__title { font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.25; }
+  .welcome__occasion { margin-top: 0.3rem; font-size: 0.72rem; }
+  html[lang="ml"] .welcome__occasion { font-size: 0.9rem; line-height: 1.5; }
+  .welcome .ornament { margin: 0.4rem auto; }
+  .welcome__name { font-size: 1.3rem; }
+  html[lang="ml"] .welcome__name { font-size: 1.15rem; line-height: 1.35; }
+  .welcome__date { font-size: 0.85rem; margin-top: 0; }
+  html[lang="ml"] .welcome__date { font-size: 0.9rem; }
+  .welcome__actions { margin-top: 8px; gap: 0; }
+  .welcome .btn { min-height: 44px; padding-block: 0.4em; }
+  .welcome .link-btn { min-height: 36px; padding: 0.3em 1em; font-size: 0.9rem; }
+  .welcome__figure { margin-top: 8px; }
+}
+
+@media (min-width: 820px) {
+  .welcome__content {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top" "text figure";
+    column-gap: 4vw; padding-inline: 6vw; align-items: stretch; justify-items: center;
+  }
+  .welcome__top { grid-area: top; }
+  .welcome__text { grid-area: text; align-self: center; margin-top: 0; }
+  .welcome__figure { grid-area: figure; min-height: 0; margin-top: 24px; width: 100%; }
+  /* Desktop/tablet: the whole figure is shown, nothing cropped. */
+  .welcome__arch { max-height: 100%; aspect-ratio: 560 / 968; max-width: 100%; }
+  .welcome__arch img { object-fit: contain; object-position: center bottom; }
+}
+
+/* =====================================================================
+   TOP BAR
+   ===================================================================== */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  height: var(--topbar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  background: var(--burgundy-deep);
+  border-bottom: 1px solid var(--gold-faint);
+}
+.topbar__brand {
+  font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; color: var(--ivory);
+  text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+html[lang="ml"] .topbar__brand { font-size: 1.05rem; }
+.topbar__nav { display: none; gap: 26px; }
+.topbar__nav a {
+  color: var(--white-soft); text-decoration: none; font-size: 0.86rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+html[lang="ml"] .topbar__nav a { font-size: 0.95rem; font-weight: 500; }
+.topbar__nav a:hover { color: var(--white); border-bottom-color: var(--gold); }
+.topbar .lang-switch { flex: none; }
+@media (max-width: 559px) {
+  .topbar { justify-content: center; }
+  .topbar__brand { display: none; }      /* the language switch gets the full width on phones */
+}
+@media (min-width: 1000px) { .topbar__nav { display: flex; } }
+
+/* =====================================================================
+   3. EVENT INTRODUCTION
+   ===================================================================== */
+.intro { padding: clamp(72px, 14vw, 130px) 0; }
+.intro__occasion {
+  font-family: var(--font-display); color: var(--ivory);
+  font-size: clamp(1.25rem, 4vw, 1.7rem); letter-spacing: 0.1em; text-transform: uppercase;
+}
+html[lang="ml"] .intro__occasion { font-size: clamp(1.15rem, 4vw, 1.5rem); }
+.intro__when { margin-top: 1.4rem; font-size: 1.3rem; color: var(--white); }
+.intro__where { margin-top: 0.2rem; font-size: 1.2rem; color: var(--white-soft); }
+
+/* =====================================================================
+   4. EUCHARISTIC SCENE
+   ===================================================================== */
+.euc { padding-bottom: clamp(60px, 10vw, 100px); }
+.euc__frame {
+  width: min(100%, 340px); margin: 1.6rem auto 2rem;
+  padding: 38px 20px 22px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: var(--burgundy-deep);
+}
+.euc__svg { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; fill: var(--gold); }
+
+.euc__cross path { fill: var(--gold); }
+.euc__jewel { fill: var(--burgundy-deep); }
+
+.euc__host-disc { fill: var(--ivory); stroke: var(--gold); stroke-width: 1.6; }
+.euc__host-ring { fill: none; stroke: var(--gold); stroke-width: 0.8; opacity: 0.6; }
+.euc__host-cross { fill: none; stroke: var(--gold); stroke-width: 2.2; }
+.euc__host-dots { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 0.1 7; stroke-linecap: round; }
+
+.euc__rays { fill: none; stroke: var(--gold); stroke-width: 1.1; stroke-linecap: round; }
+.euc__chalice > path:not(.euc__detail), .euc__chalice > rect, .euc__chalice > ellipse { fill: var(--gold); }
+.euc__detail { fill: none; stroke: var(--burgundy-deep); stroke-width: 1; opacity: 0.55; }
+.euc__detail-dot { fill: var(--burgundy-deep); opacity: 0.6; }
+.euc__ground { fill: none; stroke: var(--gold-line); stroke-width: 1; }
+
+/* Resting state (Host seated in the chalice) -> revealed state (Host elevated, rays visible).
+   Only applied when JavaScript is running, so without it the full picture is shown. */
+.euc__host { transition: transform 1.6s var(--ease); }
+.euc__rays, .euc__host-dots { transition: opacity 1.4s ease 0.55s; }
+.js .euc[data-revealed="false"] .euc__host { transform: translateY(112px); }
+.js .euc[data-revealed="false"] .euc__rays,
+.js .euc[data-revealed="false"] .euc__host-dots { opacity: 0; }
+
+.euc__btn .when-open { display: none; }
+.euc[data-revealed="true"] .euc__btn .when-closed { display: none; }
+.euc[data-revealed="true"] .euc__btn .when-open { display: inline; }
+html:not(.js) .euc__btn { display: none; }
+
+/* =====================================================================
+   5. SLIDESHOW
+   ===================================================================== */
+.photos .display { margin-bottom: 0.4rem; }
+.slideshow { margin-top: 2.6rem; }
+.slideshow__frame {
+  position: relative; width: min(100% - 16px, 360px); margin: 0 auto;
+  aspect-ratio: 853 / 1280;                 /* same ratio as the original photographs: no cropping */
+  border-radius: 24px; overflow: hidden;
+  background: var(--burgundy);
+  outline: 1px solid var(--gold-line); outline-offset: 8px;
+}
+.slideshow__frame::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 1px solid var(--gold-line); pointer-events: none;
+}
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease-in-out; }
+.slide.is-active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+html:not(.js) .slide { position: relative; opacity: 1; }
+html:not(.js) .slideshow__frame { aspect-ratio: auto; }
+
+.slideshow__dots { display: flex; justify-content: center; gap: 4px; margin-top: 1.6rem; }
+.dot { position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.dot::before {
+  content: ""; position: absolute; inset: 9px; border-radius: 50%;
+  border: 1px solid var(--ivory); background: transparent; transition: background-color 0.25s ease;
+}
+.dot.is-active::before { background: var(--ivory); }
+
+/* =====================================================================
+   6. CHURCH PHOTOGRAPH AND NAVIGATION
+   ===================================================================== */
+.church .display { margin-bottom: 0.4rem; }
+.church__photo {
+  position: relative; display: block; width: min(100% - 16px, 580px);
+  margin: 2.6rem auto 2.4rem; border-radius: var(--radius); overflow: hidden;
+  outline: 1px solid var(--gold-line); outline-offset: 8px;
+  aspect-ratio: 824 / 617;
+}
+.church__photo::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 1px solid var(--gold-line); pointer-events: none;
+}
+.church__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* =====================================================================
+   7. COMPLETE INVITATION
+   ===================================================================== */
+.card {
+  position: relative; background: var(--burgundy);
+  border: 1px solid var(--gold-line);
+  padding: clamp(32px, 7vw, 64px) clamp(20px, 6vw, 56px);
+}
+.card::before {
+  content: ""; position: absolute; inset: 7px; border: 1px solid var(--gold-faint); pointer-events: none;
+}
+.verse { margin: 1.8rem 0 0; text-align: center; }
+.verse p {
+  font-family: var(--font-display); font-style: italic; color: var(--ivory);
+  font-size: clamp(1.3rem, 4.2vw, 1.6rem); line-height: 1.5;
+}
+html[lang="ml"] .verse p { font-size: clamp(1.1rem, 3.8vw, 1.3rem); line-height: 1.95; }
+.verse footer { margin-top: 1rem; }
+.verse cite { font-style: normal; font-size: 1.05rem; letter-spacing: 0.06em; color: var(--white-soft); }
+
+.invite p { color: var(--ivory); }
+.invite__lead { font-size: 1.3rem; line-height: 1.6; }
+.invite__occasion { margin: 1.4rem 0; display: block; }
+.invite__line { display: block; font-family: var(--font-display); color: var(--ivory); }
+.invite__line--a { font-size: clamp(1.45rem, 5vw, 2rem); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.25; }
+.invite__line--b { font-size: clamp(1.4rem, 4.6vw, 1.8rem); font-style: italic; margin-top: 0.3rem; line-height: 1.3; }
+html[lang="ml"] .invite__line--a, html[lang="ml"] .invite__line--b { font-size: clamp(1.2rem, 4.6vw, 1.6rem); line-height: 1.7; margin-top: 0; }
+.invite__bishop { font-size: 1.3rem; line-height: 1.6; margin-top: 1.6rem; }
+.invite__facts { margin: 2rem 0; padding: 1.6rem 0; border-top: 1px solid var(--gold-faint); border-bottom: 1px solid var(--gold-faint); display: grid; gap: 1.3rem; }
+.invite__facts dt {
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--white-soft);
+}
+html[lang="ml"] .invite__facts dt { font-size: 0.95rem; font-weight: 500; }
+.invite__facts dd { margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.45rem; color: var(--ivory); line-height: 1.4; }
+html[lang="ml"] .invite__facts dd { font-size: 1.15rem; line-height: 1.8; }
+.invite__close { font-size: 1.3rem; line-height: 1.6; }
+
+/* =====================================================================
+   8. DETAILS
+   ===================================================================== */
+.facts { margin-top: 2.6rem; border-bottom: 1px solid var(--gold-line); }
+.facts__row { padding: 1.4rem 0; border-top: 1px solid var(--gold-line); display: grid; gap: 0.35rem; }
+.facts dt { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--white-soft); }
+html[lang="ml"] .facts dt { font-size: 0.95rem; font-weight: 500; }
+.facts dd { font-family: var(--font-display); font-size: clamp(1.3rem, 4vw, 1.65rem); color: var(--ivory); line-height: 1.35; }
+html[lang="ml"] .facts dd { font-size: clamp(1.1rem, 3.6vw, 1.35rem); line-height: 1.8; }
+.facts__main { display: block; }
+.facts__sub { display: block; margin-top: 0.2rem; font-family: var(--font-body); font-size: 1.1rem; color: var(--white-soft); }
+html[lang="ml"] .facts__sub { font-size: 1rem; }
+@media (min-width: 680px) {
+  .facts__row { grid-template-columns: 210px 1fr; gap: 2rem; align-items: baseline; }
+}
+
+/* =====================================================================
+   9. COUNTDOWN
+   ===================================================================== */
+.countdown .display { margin-bottom: 2.4rem; }
+.timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(6px, 2vw, 16px); }
+.timer__unit {
+  border: 1px solid var(--gold-line); border-radius: 12px;
+  padding: clamp(14px, 3.4vw, 26px) 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+}
+.timer__num {
+  font-family: var(--font-display); font-weight: 500; color: var(--ivory);
+  font-size: clamp(1.9rem, 8.6vw, 3.6rem); line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.timer__label {
+  font-size: clamp(0.62rem, 2.6vw, 0.82rem); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--white-soft);
+}
+html[lang="ml"] .timer__label { font-size: clamp(0.7rem, 2.9vw, 0.95rem); font-weight: 500; line-height: 1.5; }
+.timer__done { font-family: var(--font-display); font-size: clamp(1.4rem, 4.6vw, 1.9rem); color: var(--ivory); line-height: 1.4; }
+html[lang="ml"] .timer__done { font-size: clamp(1.15rem, 4vw, 1.5rem); line-height: 1.8; }
+.timer__note { margin-top: 1.8rem; font-size: 1.05rem; color: var(--white-soft); }
+
+/* =====================================================================
+   10. CLOSING PRAYER
+   ===================================================================== */
+.prayer__cross { width: 34px; height: auto; fill: var(--gold); margin: 0 auto 1.4rem; display: block; }
+.prayer .display { margin-bottom: 1.4rem; }
+.prayer__text {
+  font-family: var(--font-display); color: var(--ivory);
+  font-size: clamp(1.3rem, 4.2vw, 1.6rem); line-height: 1.6;
+}
+html[lang="ml"] .prayer__text { font-size: clamp(1.1rem, 3.8vw, 1.3rem); line-height: 2; }
+.prayer__amen { margin-top: 1.4rem; font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--ivory); }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--burgundy-deep); border-top: 1px solid var(--gold-faint);
+  padding: 44px 0 calc(110px + env(safe-area-inset-bottom));   /* room so the music player never covers the last line */
+}
+.footer__theme { font-family: var(--font-display); font-size: 1.3rem; color: var(--ivory); }
+html[lang="ml"] .footer__theme { font-size: 1.1rem; }
+.footer__line { margin-top: 0.3rem; font-size: 1.05rem; color: var(--white-soft); }
+
+/* =====================================================================
+   BACKGROUND MUSIC PLAYER
+   ===================================================================== */
+.player {
+  position: fixed; z-index: 150;
+  left: 12px; right: 12px; margin-inline: auto; width: fit-content; max-width: calc(100% - 24px);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px 6px 6px;
+  background: var(--burgundy-deep);
+  border: 1px solid var(--gold-line); border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  color: var(--ivory);
+}
+@media (min-width: 900px) { .player { left: 20px; right: auto; margin-inline: 0; bottom: 20px; } }
+
+.player__play {
+  flex: none; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ivory); color: var(--burgundy-deep); cursor: pointer;
+  display: grid; place-items: center; transition: background-color 0.2s ease;
+}
+.player__play:hover { background: var(--white); }
+.player .icon { width: 22px; height: 22px; fill: currentColor; grid-area: 1 / 1; }
+.player .icon--pause { display: none; }
+.player[data-state="playing"] .icon--play,
+.player[data-state="loading"] .icon--play { display: none; }
+.player[data-state="playing"] .icon--pause,
+.player[data-state="loading"] .icon--pause { display: block; }
+
+.player__status {
+  min-width: 5.6em; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; color: var(--white);
+  white-space: nowrap;
+}
+html[lang="ml"] .player__status { font-size: 0.88rem; font-weight: 500; min-width: 6.5em; }
+
+.player__volume {
+  -webkit-appearance: none; appearance: none; flex: 1 1 70px; width: 90px; min-width: 56px; height: 24px;
+  background: transparent; cursor: pointer; margin: 0;
+}
+.player__volume::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: rgba(245, 235, 221, 0.4); }
+.player__volume::-moz-range-track { height: 3px; border-radius: 2px; background: rgba(245, 235, 221, 0.4); }
+.player__volume::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%;
+  background: var(--ivory); border: 1px solid var(--gold);
+}
+.player__volume::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); }
+.player__volume:disabled { opacity: 0.4; cursor: default; }
+.player[data-state="off"] .player__volume { opacity: 0.45; }
+.player--fixed-volume .player__volume { display: none; }
+
+.player__switch {
+  flex: none; position: relative; width: 44px; height: 24px; padding: 0; cursor: pointer;
+  border: 1px solid var(--ivory); border-radius: 999px; background: transparent;
+  transition: background-color 0.25s ease;
+}
+.player__knob {
+  position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ivory); transition: transform 0.25s var(--ease), background-color 0.25s ease;
+}
+.player__switch[aria-checked="true"] { background: var(--ivory); }
+.player__switch[aria-checked="true"] .player__knob { transform: translateX(20px); background: var(--burgundy-deep); }
+.player[data-state="unavailable"] .player__switch { opacity: 0.5; }
+
+@media (max-width: 380px) {
+  .player { gap: 8px; padding-right: 10px; }
+  .player__status { min-width: 4.6em; font-size: 0.88rem; }
+  .player__volume { min-width: 44px; width: 60px; }
+}
+
+/* ---------- Respect "reduce motion" system settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+}
